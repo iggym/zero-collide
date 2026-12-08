@@ -1,0 +1,49 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "create_ticket",
+      "description": "Create a new ticket in the zero-collide system",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string"},
+          "description": {"type": "string"},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]},
+          "assignee_id": {"type": "string"}
+        },
+        "required": ["title"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_tickets",
+      "description": "List tickets, optionally filtered by status or assignee",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string"},
+          "assignee_id": {"type": "string"}
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_ticket_status",
+      "description": "Update the status of a ticket",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {"type": "string"},
+          "status": {"type": "string", "enum": ["open", "in_progress", "blocked", "done", "cancelled"]},
+          "notes": {"type": "string"}
+        },
+        "required": ["ticket_id", "status"]
+      }
+    }
+  }
+]
